@@ -1,0 +1,11 @@
+# Filter empty droplets and remove ambient background noise using CellBender.
+
+!pip install --no-cache-dir -U git+https://github.com/broadinstitute/CellBender.git@4334e8966217c3591bf7c545f31ab979cdc6590d
+
+!cellbender remove-background \
+  --input "//kaggle/input/cellbender-samples/Spl1_raw.h5" \
+  --output "/kaggle/working/Spl1_output.h5" \
+  --epochs 150 \
+  --fpr 0.01 \
+  --total-droplets-included 60000 \
+  --cuda
